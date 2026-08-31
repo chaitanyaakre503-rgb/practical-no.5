@@ -1,0 +1,43 @@
+DROP DATABASE IF EXISTS PracticalDB;
+CREATE DATABASE PracticalDB;
+USE PracticalDB;
+
+CREATE TABLE Students (
+    std_id VARCHAR(20),
+    Name VARCHAR(50),
+    Subject VARCHAR(50)
+);
+
+SELECT * FROM Students;
+
+INSERT INTO Students (std_id, Name, Subject) VALUES 
+('reg001', 'Rahul', 'DBMS'),
+('reg002', 'Rohit', 'DAA');
+
+SELECT * FROM Students;
+
+ALTER TABLE Students 
+ADD PRIMARY KEY (std_id);
+
+DELETE FROM Students 
+WHERE std_id = 'reg002';
+
+SELECT * FROM Students;
+
+UPDATE Students 
+SET Subject = 'Advanced DBMS' 
+WHERE std_id = 'reg001';
+
+SELECT * FROM Students;
+
+CREATE TABLE Student_Logs (
+    log_id INT,
+    std_id VARCHAR(20),
+    Status VARCHAR(20)
+);
+
+ALTER TABLE Student_Logs
+ADD CONSTRAINT fk_student_id
+FOREIGN KEY (std_id) REFERENCES Students(std_id);
+
+SELECT * FROM Student_Logs;
